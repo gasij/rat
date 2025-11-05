@@ -1,0 +1,29 @@
+
+# fly.toml для RAT Server
+# Запустите: fly launch для создания приложения
+
+app = "rat-server"
+primary_region = "iad"
+
+[build]
+
+[env]
+  PORT = "1748"
+
+[[services]]
+  internal_port = 1748
+  protocol = "tcp"
+  processes = ["app"]
+
+  [[services.ports]]
+    port = 1748
+    handlers = ["tcp"]
+
+[[services]]
+  internal_port = 1749
+  protocol = "udp"
+  processes = ["app"]
+
+  [[services.ports]]
+    port = 1749
+    handlers = ["udp"]
