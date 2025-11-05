@@ -1,0 +1,17 @@
+[Unit]
+Description=RAT Server
+After=network.target
+
+[Service]
+Type=simple
+User=your-username
+WorkingDirectory=/home/your-username/Server
+ExecStart=/usr/bin/dotnet /home/your-username/Server/bin/Debug/net8.0/Server.dll
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+
